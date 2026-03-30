@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Options Interactive Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .correct-bg { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .incorrect-bg { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .input-transition { transition: all 0.3s ease; }
+        .correction-tip { font-size: 0.75rem; color: #dc2626; font-weight: 600; margin-top: 2px; display: block; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-6 text-white text-center">
+            <h1 class="text-3xl font-bold">Transport Options Quiz</h1>
+            <p class="mt-2 opacity-90">Instant Feedback: Correct answers appear if you miss them!</p>
+        </div>
+
+        <div class="p-6 space-y-10">
+            <!-- Part 1: Matching -->
+            <section>
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-blue-700">Part 1: Matching Options</h2>
+                <p class="text-sm text-gray-600 mb-4">Select the correct description. If you choose incorrectly, the right answer will be shown.</p>
+                <div class="space-y-4">
+                    <!-- Matching Items -->
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>1. Direct Flight</span>
+                            <select id="m1" onchange="validateMatching(this, 'D')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m1-tip" class="correction-tip hidden">Correct answer: D</div>
+                    </div>
+
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>2. Bus</span>
+                            <select id="m2" onchange="validateMatching(this, 'A')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m2-tip" class="correction-tip hidden">Correct answer: A</div>
+                    </div>
+
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>3. Domestic Flight</span>
+                            <select id="m3" onchange="validateMatching(this, 'B')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m3-tip" class="correction-tip hidden">Correct answer: B</div>
+                    </div>
+
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>4. Business Class</span>
+                            <select id="m4" onchange="validateMatching(this, 'C')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m4-tip" class="correction-tip hidden">Correct answer: C</div>
+                    </div>
+
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>5. Economy Class</span>
+                            <select id="m5" onchange="validateMatching(this, 'E')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m5-tip" class="correction-tip hidden">Correct answer: E</div>
+                    </div>
+
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <div class="flex items-center justify-between">
+                            <span>6. Stopover</span>
+                            <select id="m6" onchange="validateMatching(this, 'F')" class="input-transition border rounded p-1 focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select...</option>
+                                <option value="A">A. Cheaper, but takes much longer</option>
+                                <option value="B">B. Faster for long distances</option>
+                                <option value="C">C. More luxury & extra legroom</option>
+                                <option value="D">D. Most convenient, no stops</option>
+                                <option value="E">E. Standard seating, more affordable</option>
+                                <option value="F">F. A brief stay between flight segments</option>
+                            </select>
+                        </div>
+                        <div id="m6-tip" class="correction-tip hidden">Correct answer: F</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Dialogue Completion -->
+            <section>
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-blue-700">Part 2: Complete the Dialogue</h2>
+                <div class="bg-blue-50 p-4 rounded-lg mb-4 text-sm italic text-blue-800 text-center">
+                    Word Bank: direct flight | faster | economy and business | by bus, train, or flight
+                </div>
+                <div class="space-y-6 text-gray-800 leading-relaxed">
+                    <p><strong>Receptionist:</strong> Good afternoon! How can I help you plan your trip to Gondar?</p>
+                    <p><strong>Traveler:</strong> I’m not sure of the best way to get there. What do you recommend?</p>
+                    <div class="inline-block">
+                        <p><strong>Receptionist:</strong> Well, would you prefer to travel 
+                            <input type="text" id="d1" onblur="validateDialogue(this, 'by bus, train, or flight')" class="input-transition border-b-2 border-blue-300 focus:outline-none focus:border-blue-600 px-2 w-48 bg-transparent" placeholder="(1)">?
+                        </p>
+                        <div id="d1-tip" class="correction-tip hidden">Correct: "by bus, train, or flight"</div>
+                    </div>
+                    
+                    <p><strong>Traveler:</strong> I want to get there as soon as possible.</p>
+                    
+                    <div class="space-y-2">
+                        <p><strong>Receptionist:</strong> In that case, I suggest a 
+                            <input type="text" id="d2" onblur="validateDialogue(this, 'direct flight')" class="input-transition border-b-2 border-blue-300 focus:outline-none focus:border-blue-600 px-2 w-40 bg-transparent" placeholder="(2)">. It is much 
+                            <input type="text" id="d3" onblur="validateDialogue(this, 'faster')" class="input-transition border-b-2 border-blue-300 focus:outline-none focus:border-blue-600 px-2 w-32 bg-transparent" placeholder="(3)"> than taking the bus across the mountains.
+                        </p>
+                        <div id="d2-tip" class="correction-tip hidden">Correct (2): "direct flight"</div>
+                        <div id="d3-tip" class="correction-tip hidden">Correct (3): "faster"</div>
+                    </div>
+                    
+                    <p><strong>Traveler:</strong> That sounds perfect. Is it expensive?</p>
+                    
+                    <div class="inline-block">
+                        <p><strong>Receptionist:</strong> It depends on your preference. This airline offers both 
+                            <input type="text" id="d4" onblur="validateDialogue(this, 'economy and business')" class="input-transition border-b-2 border-blue-300 focus:outline-none focus:border-blue-600 px-2 w-48 bg-transparent" placeholder="(4)"> class options.
+                        </p>
+                        <div id="d4-tip" class="correction-tip hidden">Correct (4): "economy and business"</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 3: Scenario -->
+            <section>
+                <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-blue-700">Part 3: Recommendation</h2>
+                <p class="mb-2"><strong>Scenario:</strong> A guest wants to "see the scenery" but "save money." Which option do you recommend?</p>
+                <textarea id="scenarioText" class="w-full border-2 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 h-24" placeholder="Write your recommendation here..."></textarea>
+            </section>
+
+            <!-- Submit/Reset -->
+            <div class="flex gap-4 pb-10">
+                <button onclick="checkAnswers()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg">Submit Final Answers</button>
+                <button onclick="resetQuiz()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded-lg transition">Reset Quiz</button>
+            </div>
+
+            <!-- Result Box -->
+            <div id="resultBox" class="hidden p-6 rounded-xl border-2 text-center bg-white shadow-inner">
+                <p id="scoreDisplay" class="text-2xl font-bold"></p>
+                <p id="feedbackDisplay" class="mt-2 text-gray-700"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Instant Feedback for Matching
+        function validateMatching(el, correctVal) {
+            const tipEl = document.getElementById(el.id + '-tip');
+            if (el.value === "") {
+                el.classList.remove('correct-bg', 'incorrect-bg');
+                tipEl.classList.add('hidden');
+                return;
+            }
+            if (el.value === correctVal) {
+                el.classList.remove('incorrect-bg');
+                el.classList.add('correct-bg');
+                tipEl.classList.add('hidden');
+            } else {
+                el.classList.remove('correct-bg');
+                el.classList.add('incorrect-bg');
+                tipEl.classList.remove('hidden'); // SHOW ANSWER
+            }
+        }
+
+        // Instant Feedback for Dialogue (On Blur)
+        function validateDialogue(el, correctText) {
+            const val = el.value.toLowerCase().trim();
+            const target = correctText.toLowerCase();
+            const tipEl = document.getElementById(el.id + '-tip');
+
+            if (val === "") {
+                el.classList.remove('correct-bg', 'incorrect-bg');
+                tipEl.classList.add('hidden');
+                return;
+            }
+
+            if (val === target) {
+                el.classList.remove('incorrect-bg');
+                el.classList.add('correct-bg');
+                tipEl.classList.add('hidden');
+            } else {
+                el.classList.remove('correct-bg');
+                el.classList.add('incorrect-bg');
+                tipEl.classList.remove('hidden'); // SHOW ANSWER
+            }
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const total = 10; 
+
+            // Matching
+            const mAnswers = { m1: 'D', m2: 'A', m3: 'B', m4: 'C', m5: 'E', m6: 'F' };
+            Object.keys(mAnswers).forEach(id => {
+                const el = document.getElementById(id);
+                validateMatching(el, mAnswers[id]);
+                if (el.value === mAnswers[id]) score++;
+            });
+
+            // Dialogue
+            const dAnswers = [
+                "by bus, train, or flight",
+                "direct flight",
+                "faster",
+                "economy and business"
+            ];
+            [1, 2, 3, 4].forEach(i => {
+                const el = document.getElementById('d' + i);
+                validateDialogue(el, dAnswers[i-1]);
+                if (el.value.toLowerCase().trim() === dAnswers[i-1].toLowerCase()) score++;
+            });
+
+            // Show Results
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const feedbackDisplay = document.getElementById('feedbackDisplay');
+            
+            resultBox.classList.remove('hidden');
+            scoreDisplay.innerText = `Final Score: ${score} / ${total}`;
+            
+            if (score === total) {
+                resultBox.className = "p-6 rounded-xl border-2 text-center bg-green-50 border-green-200 shadow-inner mt-6";
+                feedbackDisplay.innerText = "Excellent! You got everything right.";
+            } else {
+                resultBox.className = "p-6 rounded-xl border-2 text-center bg-blue-50 border-blue-200 shadow-inner mt-6";
+                feedbackDisplay.innerText = "Review the corrections shown in red above.";
+            }
+
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('select, input[type="text"], textarea').forEach(el => {
+                el.value = "";
+                el.classList.remove('correct-bg', 'incorrect-bg');
+            });
+            document.querySelectorAll('.correction-tip').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById('resultBox').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
